@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Detalhe da Leitura | Estacao Meteorologica IoT{% endblock %}
+
+{% block content %}
+<section class="section-header">
+    <div>
+        <p class="eyebrow">Consulta individual</p>
+        <h2>Leitura #{{ leitura.id }}</h2>
+        <p class="lead">Visualizacao detalhada do registro armazenado no banco.</p>
+    </div>
+</section>
+
+<section class="detail-grid">
+    <article class="metric-card">
+        <span>Temperatura</span>
+        <strong>{{ leitura.temperatura }} °C</strong>
+    </article>
+    <article class="metric-card">
+        <span>Umidade</span>
+        <strong>{{ leitura.umidade }} %</strong>
+    </article>
+    <article class="metric-card">
+        <span>Pressao</span>
+        <strong>{{ leitura.pressao or '--' }} hPa</strong>
+    </article>
+    <article class="metric-card">
+        <span>Origem</span>
+        <strong>{{ leitura.fonte }}</strong>
+    </article>
+    <article class="metric-card">
+        <span>Localizacao</span>
+        <strong>{{ leitura.localizacao }}</strong>
+    </article>
+    <article class="metric-card">
+        <span>Timestamp</span>
+        <strong>{{ leitura.timestamp }}</strong>
+    </article>
+</section>
+
+<section class="actions-inline">
+    <a class="button primary" href="{{ url_for('editar', leitura_id=leitura.id) }}">Editar registro</a>
+    <a class="button secondary" href="{{ url_for('listar') }}">Voltar ao historico</a>
+</section>
+{% endblock %}

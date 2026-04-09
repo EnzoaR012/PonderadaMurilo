@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Erro {{ codigo }} | Estacao Meteorologica IoT{% endblock %}
+
+{% block content %}
+<section class="panel-card error-card">
+    <p class="eyebrow">Erro {{ codigo }}</p>
+    <h2>Algo saiu do esperado</h2>
+    <p class="lead">{{ mensagem }}</p>
+    <a class="button primary" href="{{ url_for('index') }}">Voltar para o dashboard</a>
+</section>
+{% endblock %}

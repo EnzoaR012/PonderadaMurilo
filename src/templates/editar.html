@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Leitura | Estacao Meteorologica IoT{% endblock %}
+
+{% block content %}
+<section class="section-header">
+    <div>
+        <p class="eyebrow">Correcao de dados</p>
+        <h2>Editar leitura #{{ leitura.id }}</h2>
+        <p class="lead">Formulario pre-preenchido com envio via metodo PUT para a API.</p>
+    </div>
+</section>
+
+<section class="panel-card form-card">
+    <form
+        class="form-grid"
+        data-edit-form
+        action="{{ url_for('atualizar', leitura_id=leitura.id) }}"
+        data-redirect="{{ url_for('detalhe', leitura_id=leitura.id) }}"
+    >
+        <label>
+            <span>Temperatura (°C)</span>
+            <input type="number" name="temperatura" step="0.1" value="{{ leitura.temperatura }}" required>
+        </label>
+
+        <label>
+            <span>Umidade (%)</span>
+            <input type="number" name="umidade" step="0.1" value="{{ leitura.umidade }}" required>
+        </label>
+
+        <label>
+            <span>Pressao (hPa)</span>
+            <input type="number" name="pressao" step="0.1" value="{{ leitura.pressao or '' }}">
+        </label>
+
+        <label>
+            <span>Localizacao</span>
+            <input type="text" name="localizacao" value="{{ leitura.localizacao }}" required>
+        </label>
+
+        <label>
+            <span>Fonte</span>
+            <input type="text" name="fonte" value="{{ leitura.fonte }}" required>
+        </label>
+
+        <label>
+            <span>Timestamp</span>
+            <input type="text" name="timestamp" value="{{ leitura.timestamp }}" required>
+        </label>
+
+        <div class="form-actions">
+            <button class="button primary" type="submit">Salvar alteracoes</button>
+            <a class="button secondary" href="{{ url_for('detalhe', leitura_id=leitura.id) }}">Cancelar</a>
+        </div>
+    </form>
+    <p class="form-feedback" data-form-feedback></p>
+</section>
+{% endblock %}

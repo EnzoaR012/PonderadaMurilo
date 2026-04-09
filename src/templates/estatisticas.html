@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Estatisticas | Estacao Meteorologica IoT{% endblock %}
+
+{% block content %}
+<section class="section-header">
+    <div>
+        <p class="eyebrow">Analise agregada</p>
+        <h2>Estatisticas do periodo</h2>
+        <p class="lead">Media, minimo e maximo consolidados diretamente do SQLite.</p>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <article class="metric-card">
+        <span>Total de leituras</span>
+        <strong>{{ estatisticas.total }}</strong>
+        <small>Inicio: {{ estatisticas.periodo.inicio or '--' }}</small>
+    </article>
+    <article class="metric-card">
+        <span>Temperatura</span>
+        <strong>{{ estatisticas.temperatura.media }} °C</strong>
+        <small>Min {{ estatisticas.temperatura.min }} °C | Max {{ estatisticas.temperatura.max }} °C</small>
+    </article>
+    <article class="metric-card">
+        <span>Umidade</span>
+        <strong>{{ estatisticas.umidade.media }} %</strong>
+        <small>Min {{ estatisticas.umidade.min }} % | Max {{ estatisticas.umidade.max }} %</small>
+    </article>
+    <article class="metric-card">
+        <span>Pressao</span>
+        <strong>{{ estatisticas.pressao.media or '--' }} hPa</strong>
+        <small>Fim: {{ estatisticas.periodo.fim or '--' }}</small>
+    </article>
+</section>
+{% endblock %}

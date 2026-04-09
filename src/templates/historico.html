@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Historico | Estacao Meteorologica IoT{% endblock %}
+
+{% block content %}
+<section class="section-header">
+    <div>
+        <p class="eyebrow">Consulta e gerenciamento</p>
+        <h2>Historico de leituras</h2>
+        <p class="lead">Tabela paginada com operacoes de visualizacao, edicao e exclusao.</p>
+    </div>
+</section>
+
+<section class="panel-card">
+    <div class="table-wrapper">
+        <table class="data-table" data-history-table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Temperatura</th>
+                    <th>Umidade</th>
+                    <th>Pressao</th>
+                    <th>Localizacao</th>
+                    <th>Fonte</th>
+                    <th>Timestamp</th>
+                    <th>Acoes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for leitura in leituras %}
+                <tr data-row-id="{{ leitura.id }}">
+                    <td>#{{ leitura.id }}</td>
+                    <td>{{ leitura.temperatura }} °C</td>
+                    <td>{{ leitura.umidade }} %</td>
+                    <td>{{ leitura.pressao or '--' }} hPa</td>
+                    <td>{{ leitura.localizacao }}</td>
+                    <td><span class="badge">{{ leitura.fonte }}</span></td>
+                    <td>{{ leitura.timestamp }}</td>
+                    <td class="actions-cell">
+                        <a class="button secondary" href="{{ url_for('detalhe', leitura_id=leitura.id) }}">Detalhe</a>
+                        <a class="button secondary" href="{{ url_for('editar', leitura_id=leitura.id) }}">Editar</a>
+                        <button class="button danger" type="button" data-delete-id="{{ leitura.id }}">Excluir</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pagination">
+        {% if pagina > 1 %}
+        <a class="button secondary" href="{{ url_for('listar', pagina=pagina-1, limite=limite) }}">Pagina anterior</a>
+        {% else %}
+        <span class="button secondary disabled">Pagina anterior</span>
+        {% endif %}
+
+        <span>Pagina {{ pagina }} de {{ total_paginas }} | {{ total }} registros</span>
+
+        {% if pagina < total_paginas %}
+        <a class="button secondary" href="{{ url_for('listar', pagina=pagina+1, limite=limite) }}">Proxima pagina</a>
+        {% else %}
+        <span class="button secondary disabled">Proxima pagina</span>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

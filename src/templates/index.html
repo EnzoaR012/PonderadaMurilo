@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Estacao Meteorologica IoT{% endblock %}
+
+{% block content %}
+<section
+    class="hero-panel"
+    data-dashboard
+    data-endpoint="{{ url_for('index', formato='json') }}"
+>
+    <div>
+        <p class="eyebrow">Monitoramento em tempo real</p>
+        <h2>Painel principal da estacao</h2>
+        <p class="lead">
+            Leituras mais recentes de temperatura, umidade e pressao com atualizacao automatica.
+        </p>
+    </div>
+    <div class="status-card">
+        <span class="pulse"></span>
+        <div>
+            <strong>Sincronizacao ativa</strong>
+            <p id="ultima-atualizacao">Atualizado com dados locais do banco.</p>
+        </div>
+    </div>
+</section>
+
+<section class="stats-grid" data-stats>
+    <article class="metric-card">
+        <span>Total de leituras</span>
+        <strong data-stat-total>{{ estatisticas.total }}</strong>
+        <small>Base historica persistida em SQLite</small>
+    </article>
+    <article class="metric-card">
+        <span>Temperatura media</span>
+        <strong data-stat-temp>{{ estatisticas.temperatura.media }} °C</strong>
+        <small>Min {{ estatisticas.temperatura.min }} °C | Max {{ estatisticas.temperatura.max }} °C</small>
+    </article>
+    <article class="metric-card">
+        <span>Umidade media</span>
+        <strong data-stat-umidade>{{ estatisticas.umidade.media }} %</strong>
+        <small>Min {{ estatisticas.umidade.min }} % | Max {{ estatisticas.umidade.max }} %</small>
+    </article>
+    <article class="metric-card">
+        <span>Pressao media</span>
+        <strong data-stat-pressao>{{ estatisticas.pressao.media or '--' }} hPa</strong>
+        <small>Ultima janela de dados armazenados</small>
+    </article>
+</section>
+
+<section class="panel-grid">
+    <article class="panel-card chart-card">
+        <div class="panel-head">
+            <div>
+                <p class="eyebrow">Grafico temporal</p>
+                <h3>Variacao das ultimas 24 leituras</h3>
+            </div>
+        </div>
+        <div class="chart-wrapper">
+            <canvas id="leituras-chart" aria-label="Grafico de temperatura e umidade"></canvas>
+        </div>
+    </article>
+
+    <article class="panel-card">
+        <div class="panel-head">
+            <div>
+                <p class="eyebrow">Resumo rapido</p>
+                <h3>Ultimas 10 medicoes</h3>
+            </div>
+            <a class="text-link" href="{{ url_for('listar') }}">Ver historico completo</a>
+        </div>
+
+        <div class="reading-list" data-reading-list>
+            {% for leitura in leituras %}
+            <a class="reading-item" href="{{ url_for('detalhe', leitura_id=leitura.id) }}">
+                <div>
+                    <strong>{{ leitura.temperatura }} °C</strong>
+                    <span>{{ leitura.umidade }} % UR</span>
+                </div>
+                <div>
+                    <small>{{ leitura.localizacao }}</small>
+                    <small>{{ leitura.timestamp }}</small>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </article>
+</section>
+{% endblock %}
